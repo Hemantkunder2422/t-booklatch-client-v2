@@ -2,8 +2,7 @@ import React from 'react'
 
 const PublicLayout = ({ children }: LayoutProps<"/">) => {
     return (
-        <div>
-            <h1>from layout</h1>
+        <div className='h-screen bg-blue-300'>
             {children}
         </div>
     )
