@@ -10,13 +10,13 @@ type NestErrorBody = {
 type RetryConfig = AxiosRequestConfig & { _retry?: boolean };
 
 export const api = axios.create({
-  baseURL: "/api/v1",
+  baseURL: "/api",
   withCredentials: true,
   timeout: 30_000,
 });
 
 // Auth calls whose 401 means "wrong credentials / session over", never "refresh and retry"
-const NO_REFRESH = ["/auth/signal", "/auth/refresh", "/auth/signout"];
+const NO_REFRESH = ["/auth/signin", "/auth/refresh", "/auth/signout"];
 
 let refreshing: Promise<unknown> | null = null;
 
