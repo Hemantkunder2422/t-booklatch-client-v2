@@ -6,6 +6,7 @@ async function forward(
   ctx: RouteContext<"/api/[...path]">,
 ) {
   const { path } = await ctx.params;
+  console.log(path);
   if (path.some((s) => s === "." || s === "..")) {
     return Response.json(
       { statusCode: 400, message: "Bad request" },
