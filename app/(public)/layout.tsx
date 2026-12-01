@@ -24,7 +24,7 @@ const PublicLayout = ({ children }: LayoutProps<"/">) => {
             </aside>
 
             {/* Form panel */}
-            <div className="w-full flex flex-1 items-center justify-center m-5">{children}</div>
+            <div className="w-full flex flex-1 items-center justify-center m-5 ">{children}</div>
         </div>
     );
 };
