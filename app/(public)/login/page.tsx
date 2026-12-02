@@ -16,7 +16,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import { Meteors } from "@/components/ui/meteors";
+import { Dither } from "@/components/ui/dither";
 import { GoogleIcon } from "@/features/auth/components/google-icon";
 import { PasswordInput } from "@/features/auth/components/password-input";
 import { cn } from "@/lib/utils";
@@ -114,14 +114,17 @@ const LoginPage = () => {
         </Button>
       </form>
 
-      {/* Invite card with a meteor shower; text-info sets the meteor color */}
+      {/* Invite card with a dithered glow; text-info sets the dot color.
+          Dither fills the section (its positioned parent), is aria-hidden,
+          and holds a still frame when the user prefers reduced motion. */}
       <section className="relative shrink-0 overflow-hidden rounded-2xl bg-navy p-5 text-navy-foreground short:p-4">
-        <div
-          className="absolute inset-0 text-info motion-reduce:hidden"
-          aria-hidden="true"
-        >
-          <Meteors number={14} minDuration={4} maxDuration={9} />
-        </div>
+        <Dither
+          pattern="horizon"
+          dotSize={2}
+          intensity={0.6}
+          speed={0.6}
+          className="text-info"
+        />
         <div className="relative z-10 space-y-1">
           <h2 className="text-h3">Not a partner yet?</h2>
           <p className="text-body text-navy-muted-foreground short:hidden">
