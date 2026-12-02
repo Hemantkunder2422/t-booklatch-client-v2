@@ -1,32 +1,37 @@
-import PublicBackground from "@/components/layout/public-background";
-import { LineShadowText } from "@/components/ui/line-shadow-text";
+import { BrandHero } from "@/components/layout/brand-hero";
+import { BrandMark } from "@/components/layout/brand-mark";
+import { FeatureBeams } from "@/components/layout/feature-beams";
+import { PublicBackground } from "@/components/layout/public-background";
 
 const PublicLayout = ({ children }: LayoutProps<"/">) => {
-    return (
-        <div className="flex min-h-screen bg-navy ">
-            {/* Brand panel: animated grid on navy, hidden on mobile */}
-            <aside className="relative hidden flex-2 overflow-hidden text-navy-foreground md:flex">
-                <PublicBackground />
-                <div className="relative z-10 flex w-full flex-col justify-between p-10 lg:p-14">
-                    <span className="text-lg font-semibold tracking-tight">Booklatch</span>
+  return (
+    // Exactly one screen tall: the page never scrolls (svh = visible height on mobile too)
+    <div className="flex h-svh overflow-hidden bg-navy">
+      {/* Brand panel: per-route animated background, hidden on mobile */}
+      <aside className="relative hidden flex-1 overflow-hidden text-navy-foreground md:flex">
+        <PublicBackground />
 
-                    <div className="max-w-md space-y-4">
-                        <LineShadowText as="h1" shadowColor="white" className="font-heading text-4xl leading-tight font-semibold">The trusted way to manage every venue.</LineShadowText>
-                        <p className="text-lg text-navy-foreground/70">
-                            Bookings, availability, and revenue — beautifully organized in one
-                            modern platform.
-                        </p>
-                    </div>
-                    <p className="text-sm text-navy-foreground/50">
-                        © 2026 Booklatch. All rights reserved.
-                    </p>
-                </div>
-            </aside>
+        <div className="relative z-10 flex w-full flex-col justify-between gap-8 p-10 lg:p-14 short:p-8">
+          <BrandMark />
 
-            {/* Form panel */}
-            <div className="w-full flex flex-1 items-center justify-center m-5 ">{children}</div>
+          <div className="max-w-lg space-y-10 short:space-y-6">
+            <BrandHero />
+
+            <FeatureBeams />
+          </div>
+
+          <p className="text-caption text-navy-muted-foreground">
+            © 2026 Booklatch. All rights reserved.
+          </p>
         </div>
-    );
+      </aside>
+
+      {/* Form panel: full width on mobile, fixed width beside the brand panel */}
+      <main className="flex w-full p-3 sm:p-5 md:w-120 md:shrink-0 lg:w-136 short:p-3">
+        {children}
+      </main>
+    </div>
+  );
 };
 
 export default PublicLayout;

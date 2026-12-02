@@ -1,39 +1,54 @@
 "use client"
 
 import { usePathname } from "next/navigation"
-import type { Props } from "../../types/common"
-import { FlickeringGrid } from "../ui/flickering-grid";
-import { HexagonPattern } from "../ui/hexagon-pattern";
 
+import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern"
+import { FlickeringGrid } from "@/components/ui/flickering-grid"
+import { HexagonPattern } from "@/components/ui/hexagon-pattern"
+import { cn } from "@/lib/utils"
 
-const PublicBackground = () => {
-    const currentPath = usePathname().split("/")[1];
-    console.log(currentPath)
-    const getBackground = (path: string) => {
-        switch (path) {
-            case "login":
-                return <FlickeringGrid
-                    className="absolute inset-0 mask-[radial-gradient(ellipse_at_center,white,transparent_80%)] motion-reduce:hidden"
+// Shared by every background: fill the panel and fade out toward the edges
+const BG_BASE =
+    "absolute inset-0 mask-[radial-gradient(ellipse_at_center,white,transparent_80%)]"
+
+function backgroundFor(segment: string | undefined) {
+    switch (segment) {
+        case "login":
+            return (
+                <FlickeringGrid
+                    className={cn(BG_BASE, "motion-reduce:hidden")}
                     color="#38BDF8" // canvas can't read CSS variables; this is the cyan --info tone
                     squareSize={4}
                     gridGap={6}
                     maxOpacity={0.5}
                     flickerChance={0.1}
                 />
-            case "register":
-                return <HexagonPattern className="absolute inset-0 mask-[radial-gradient(ellipse_at_center,white,transparent_80%)] motion-reduce:hidden" color="#38BDF8" gap={20} radius={50} x={-1} y={-1} />
-            case "invite":
-                return <p>Invite</p>
-            default:
-                return <p>Login</p>
-        }
+            )
+        case "register":
+            return (
+                <HexagonPattern
+                    className={cn(BG_BASE, "fill-transparent stroke-info/30")}
+                    gap={20}
+                    radius={50}
+                    x={-1}
+                    y={-1}
+                />
+            )
+        case "invite":
+            return (
+                <AnimatedGridPattern
+                    // stroke = grid lines; text color = the fading squares (they use currentColor)
+                    className={cn(BG_BASE, "fill-transparent stroke-info/20 text-info motion-reduce:hidden")}
+                    numSquares={30}
+                    maxOpacity={0.25}
+                    duration={3}
+                />
+            )
+        default:
+            return null // plain navy panel
     }
-    return (
-        <>
-            {getBackground(currentPath)}
-        </>
-    )
 }
 
-
-export default PublicBackground
+export function PublicBackground() {
+    return backgroundFor(usePathname().split("/")[1])
+}

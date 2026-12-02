@@ -1,83 +1,152 @@
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { ArrowRight, Mail, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+
+import { AuthCard } from "@/components/layout/auth-card";
+import { BrandMark } from "@/components/layout/brand-mark";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Ripple } from "@/components/ui/ripple";
-import { Separator } from "@/components/ui/separator";
-import { ChevronRight } from "lucide-react";
+import {
+  Field,
+  FieldGroup,
+  FieldLabel,
+  FieldSeparator,
+} from "@/components/ui/field";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
+import { Meteors } from "@/components/ui/meteors";
+import { GoogleIcon } from "@/features/auth/components/google-icon";
+import { PasswordInput } from "@/features/auth/components/password-input";
+import { cn } from "@/lib/utils";
+
+const legalLink = cn(
+  buttonVariants({ variant: "ghost", size: "sm" }),
+  "text-muted-foreground",
+);
 
 const LoginPage = () => {
   return (
-    <Card className="w-full h-full rounded-4xl p-8">
-      <CardHeader>
-        <CardTitle className="text-2xl font-bold">Welcome back</CardTitle>
-        <CardDescription>
-          Sign in to your venue management workspace.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form>
-          <div className="flex flex-col gap-6">
-            <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="m@example.com"
-                required
-                className="p-4 rounded-sm"
-              />
-            </div>
-            <div className="grid gap-2">
-              <div className="flex items-center">
-                <Label htmlFor="password">Password</Label>
-              </div>
-              <Input id="password" type="password" required className="p-4 rounded-sm"/>
-            </div>
-            <div className="flex justify-between">
-              <FieldGroup className="mx-auto w-56">
-                <Field orientation="horizontal">
-                  <Checkbox
-                    id="terms-checkbox-basic"
-                    name="terms-checkbox-basic"
-                  />
-                  <FieldLabel htmlFor="terms-checkbox-basic" className="text-accent">
-                    Save ID
-                  </FieldLabel>
-                </Field>
-              </FieldGroup>
-              <a
-                href="#"
-                className="ml-auto inline-block text-sm underline-offset-4 hover:underline text-gray-500"
-              >
-                Forgot your password?
-              </a>
-            </div>
-            <Button className="w-full py-6 bg-black rounded-sm">Login</Button>
-          </div>
-          <CardAction className="flex justify-center w-full items-center">
-            <small className="">Not a partner yet?</small>
-          <Button variant={"link"}>Sign up</Button>
-        </CardAction>
-        <Separator className="mt-2" />
-        <div className="bg-blue-950 flex flex-col gap-1 p-6 rounded-md relative">
-        <Ripple className="absolute inset-0 mask-[radial-gradient(ellipse_at_center,white,transparent_80%)] motion-reduce:hidden" color="#38BDF8"/>
-          <p className="text-accent">Looking to manage your venue?</p>
-          <small className="text-accent text-xs">Request an invite to this platform</small>
-          <Button variant={"link"} className="text-accent w-max p-0 mt-3" size={"xs"}>Get Started <ChevronRight/></Button>
+    // No scrolling anywhere: content is sized to fit (tighter `short:` spacing on laptop heights)
+    <AuthCard>
+      {/* The brand panel is hidden on mobile, so show the logo here instead */}
+      <BrandMark className="md:hidden" />
+
+      <header className="space-y-3 short:space-y-0">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1 text-caption text-secondary-foreground short:hidden">
+          <ShieldCheck className="size-3.5" aria-hidden="true" />
+          Partner workspace
+        </span>
+        <div className="space-y-1.5">
+          <h1 className="text-h1 text-foreground">Welcome back</h1>
+          <p className="text-body text-muted-foreground">
+            Sign in to manage your venues, bookings and revenue.
+          </p>
         </div>
-        </form>
-      </CardContent>
-    </Card>
+      </header>
+
+      {/* TODO(auth): start the Google sign-in flow (needs a server endpoint) */}
+      <Button type="button" variant="outline" size="lg" className="h-10 w-full">
+        <GoogleIcon className="size-4" />
+        Continue with Google
+      </Button>
+
+      {/* TODO(auth): submit through authApi.signIn. Until then, method="post"
+            keeps the password out of the URL if the form is submitted. */}
+      <form method="post" className="flex flex-col gap-5 short:gap-4">
+        <FieldGroup className="gap-4">
+          {/* The label sits on a card, so give it the card color instead of the page color */}
+          <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
+            or sign in with email
+          </FieldSeparator>
+
+          <Field>
+            <FieldLabel htmlFor="email">Email</FieldLabel>
+            <InputGroup className="h-10 rounded-md">
+              <InputGroupAddon>
+                <Mail aria-hidden="true" />
+              </InputGroupAddon>
+              <InputGroupInput
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@company.com"
+                required
+              />
+            </InputGroup>
+          </Field>
+
+          <Field>
+            <div className="flex items-center justify-between">
+              <FieldLabel htmlFor="password">Password</FieldLabel>
+              {/* TODO: point to the forgot-password page once it exists */}
+              <Link
+                href="#"
+                className="text-label text-foreground underline-offset-4 hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
+            <PasswordInput
+              id="password"
+              name="password"
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              required
+            />
+          </Field>
+
+          <Field orientation="horizontal">
+            <Checkbox id="remember" name="remember" />
+            <FieldLabel htmlFor="remember">Keep me signed in</FieldLabel>
+          </Field>
+        </FieldGroup>
+
+        {/* High-emphasis "inverse" button: near-black in light mode, light in dark mode */}
+        <Button
+          type="submit"
+          size="lg"
+          className="h-10 w-full bg-foreground text-background hover:bg-foreground/85"
+        >
+          Sign in
+        </Button>
+      </form>
+
+      {/* Invite card with a meteor shower; text-info sets the meteor color */}
+      <section className="relative shrink-0 overflow-hidden rounded-2xl bg-navy p-5 text-navy-foreground short:p-4">
+        <div
+          className="absolute inset-0 text-info motion-reduce:hidden"
+          aria-hidden="true"
+        >
+          <Meteors number={14} minDuration={4} maxDuration={9} />
+        </div>
+        <div className="relative z-10 space-y-1">
+          <h2 className="text-h3">Not a partner yet?</h2>
+          <p className="text-body text-navy-muted-foreground short:hidden">
+            Request an invite to manage your venues on Booklatch.
+          </p>
+        </div>
+        <Link
+          href="/register"
+          className="relative z-10 mt-3 inline-flex items-center gap-1 text-label text-info underline-offset-4 hover:underline short:mt-2"
+        >
+          Get started
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
+      </section>
+
+      {/* TODO: create the /privacy and /terms pages */}
+      <nav aria-label="Legal" className="flex justify-center gap-1">
+        <Link href="/privacy" className={legalLink}>
+          Privacy Policy
+        </Link>
+        <Link href="/terms" className={legalLink}>
+          Terms of Use
+        </Link>
+      </nav>
+    </AuthCard>
   );
 };
 

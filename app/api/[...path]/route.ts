@@ -13,6 +13,14 @@ async function forward(
       { status: 400 },
     );
   }
+  // The browser calls /api/<path>; only this relay calls /api/v1/<path>. Seeing "v1" here means
+  // API_URL points at this Next server itself, which would forward to itself forever.
+  if (path[0] === "v1") {
+    return Response.json(
+      { statusCode: 508, message: "API_URL points at the Next.js server, not Nest" },
+      { status: 508 },
+    );
+  }
 
   // Send Nest only what it needs, never the browser's full header set
   const headers = new Headers({ accept: "application/json" });
