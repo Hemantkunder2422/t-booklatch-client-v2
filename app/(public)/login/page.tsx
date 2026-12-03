@@ -20,11 +20,13 @@ import { Dither } from "@/components/ui/dither";
 import { GoogleIcon } from "@/features/auth/components/google-icon";
 import { PasswordInput } from "@/features/auth/components/password-input";
 import { cn } from "@/lib/utils";
+import LoginForm from "@/features/auth/components/login-form";
 
 const legalLink = cn(
   buttonVariants({ variant: "ghost", size: "sm" }),
   "text-muted-foreground",
 );
+
 
 const LoginPage = () => {
   return (
@@ -51,89 +53,24 @@ const LoginPage = () => {
         <GoogleIcon className="size-4" />
         Continue with Google
       </Button>
-
-      {/* TODO(auth): submit through authApi.signIn. Until then, method="post"
-            keeps the password out of the URL if the form is submitted. */}
-      <form method="post" className="flex flex-col gap-5 short:gap-4">
-        <FieldGroup className="gap-4">
-          {/* The label sits on a card, so give it the card color instead of the page color */}
-          <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
-            or sign in with email
-          </FieldSeparator>
-
-          <Field>
-            <FieldLabel htmlFor="email">Email</FieldLabel>
-            <InputGroup className="h-10 rounded-md">
-              <InputGroupAddon>
-                <Mail aria-hidden="true" />
-              </InputGroupAddon>
-              <InputGroupInput
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@company.com"
-                required
-              />
-            </InputGroup>
-          </Field>
-
-          <Field>
-            <div className="flex items-center justify-between">
-              <FieldLabel htmlFor="password">Password</FieldLabel>
-              {/* TODO: point to the forgot-password page once it exists */}
-              <Link
-                href="#"
-                className="text-label text-foreground underline-offset-4 hover:underline"
-              >
-                Forgot password?
-              </Link>
-            </div>
-            <PasswordInput
-              id="password"
-              name="password"
-              autoComplete="current-password"
-              placeholder="Enter your password"
-              required
-            />
-          </Field>
-
-          <Field orientation="horizontal">
-            <Checkbox id="remember" name="remember" />
-            <FieldLabel htmlFor="remember">Keep me signed in</FieldLabel>
-          </Field>
-        </FieldGroup>
-
-        {/* High-emphasis "inverse" button: near-black in light mode, light in dark mode */}
-        <Button
-          type="submit"
-          size="lg"
-          className="h-10 w-full bg-foreground text-background hover:bg-foreground/85"
-        >
-          Sign in
-        </Button>
-      </form>
-
-      {/* Invite card with a dithered glow; text-info sets the dot color.
-          Dither fills the section (its positioned parent), is aria-hidden,
-          and holds a still frame when the user prefers reduced motion. */}
-      <section className="relative shrink-0 overflow-hidden rounded-2xl bg-navy p-5 text-navy-foreground short:p-4">
+      <LoginForm />
+      <section className="relative shrink-0 overflow-hidden rounded-2xl bg-foreground p-5 text-background short:p-4">
         <Dither
           pattern="horizon"
           dotSize={2}
           intensity={0.6}
           speed={0.6}
-          className="text-info"
+          className="text-muted-foreground"
         />
         <div className="relative z-10 space-y-1">
           <h2 className="text-h3">Not a partner yet?</h2>
-          <p className="text-body text-navy-muted-foreground short:hidden">
+          <p className="text-body text-background/70 short:hidden">
             Request an invite to manage your venues on Booklatch.
           </p>
         </div>
         <Link
           href="/register"
-          className="relative z-10 mt-3 inline-flex items-center gap-1 text-label text-info underline-offset-4 hover:underline short:mt-2"
+          className="relative z-10 mt-3 inline-flex items-center gap-1 text-label text-background underline-offset-4 hover:underline short:mt-2"
         >
           Get started
           <ArrowRight className="size-4" aria-hidden="true" />

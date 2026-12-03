@@ -27,15 +27,11 @@ export function BrandHero() {
         {/* Screen readers get the whole sentence once instead of every word change */}
         <p className="text-h1 lg:text-display">
           <span aria-hidden="true">
-            {/* Like the Magic UI demo ("Ship *Fast*"): italic word with a white striped shadow.
-                The offset is doubled (0.04em -> 0.08em) so it shows at this size;
-                nowrap stops the offset shadow copy from wrapping onto the next line. */}
-            Venue{" "}
             <LineShadowText
               shadowColor="var(--navy-foreground)"
-              className="whitespace-nowrap italic after:top-[0.08em] after:left-[0.08em]"
+              className="whitespace-nowrap  after:top-[0.08em] after:left-[0.08em]"
             >
-              operations,
+              Your venue operations
             </LineShadowText>
             <WordRotate words={ROTATING_WORDS} duration={2600} className="text-info" />
           </span>
