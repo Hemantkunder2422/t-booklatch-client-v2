@@ -1,6 +1,8 @@
-import React from 'react'
+import { getCurrentUser } from '@/lib/server/session'
 
-const DashbboardPage = () => {
+const DashbboardPage = async () => {
+    const user = await getCurrentUser();
+    console.log(user)
     return (
         <div>DashbboardPage</div>
     )
