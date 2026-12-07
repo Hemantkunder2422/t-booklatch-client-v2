@@ -1,3 +1,4 @@
+import SplashScreen from '@/components/layout/splash-screen'
 import { authKeys } from '@/features/auth/api/auth.queries'
 import { getQueryClient } from '@/lib/query/get-query-client'
 import { getCurrentUser } from '@/lib/server/session'
@@ -7,7 +8,7 @@ import React, { Suspense } from 'react'
 
 const PrivateLayout = ({ children }: LayoutProps<"/">) => {
     return (
-        <Suspense fallback={<div className="h-svh"></div>}>
+        <Suspense fallback={<SplashScreen />}>
             <AuthGate>
                 {children}
             </AuthGate>

@@ -2,11 +2,25 @@ import {
   defaultShouldDehydrateQuery,
   environmentManager,
   isServer,
+  MutationCache,
+  QueryCache,
   QueryClient,
 } from "@tanstack/react-query";
+import { notify } from "../notify";
 
 const makeQueryClient = () => {
   return new QueryClient({
+    queryCache: new QueryCache({
+      onError: (error, query) => {
+        if (query.state.data !== undefined && !query.meta?.silent)
+          notify.error(error);
+      },
+    }),
+    mutationCache: new MutationCache({
+      onError: (error, _vars, _ctx, mutations) => {
+        if (!mutations.meta?.silent) notify.error(error);
+      },
+    }),
     defaultOptions: {
       queries: {
         staleTime: 60 * 1000,

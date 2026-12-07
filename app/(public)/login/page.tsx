@@ -4,21 +4,8 @@ import Link from "next/link";
 import { AuthCard } from "@/components/layout/auth-card";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-  FieldSeparator,
-} from "@/components/ui/field";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
 import { Dither } from "@/components/ui/dither";
 import { GoogleIcon } from "@/features/auth/components/google-icon";
-import { PasswordInput } from "@/features/auth/components/password-input";
 import { cn } from "@/lib/utils";
 import LoginForm from "@/features/auth/components/login-form";
 
