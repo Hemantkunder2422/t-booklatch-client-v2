@@ -8,15 +8,15 @@ const describe = (err: unknown): { title?: string; description?: string } => {
   switch (true) {
     case e.status == null:
       return {
-        title: "Can't reach booklatch",
-        description: "check your internet connection and try again",
+        title: "Can't reach Booklatch",
+        description: "Check your internet connection and try again.",
       };
 
-    case e.status === 4000:
+    case e.status === 400:
     case e.status === 422:
       return {
-        title: "Please check the form ",
-        description: e.messages?.join(" "),
+        title: "Please check the form",
+        description: e.messages?.join(" ") || e.message,
       };
 
     case e.status === 403:

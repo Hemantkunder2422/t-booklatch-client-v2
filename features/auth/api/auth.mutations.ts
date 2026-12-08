@@ -8,6 +8,7 @@ export const useSignin = () => {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: authApi.signIn,
+    meta: { silent: true }, // the login form shows the error inline; no toast
     onSuccess: () => {
       qc.clear();
       qc.invalidateQueries({ queryKey: authKeys.me() });

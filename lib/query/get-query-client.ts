@@ -1,7 +1,6 @@
 import {
   defaultShouldDehydrateQuery,
   environmentManager,
-  isServer,
   MutationCache,
   QueryCache,
   QueryClient,
