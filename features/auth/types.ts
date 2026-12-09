@@ -14,3 +14,34 @@ export type CurrentUser = {
   userType: string;
   tenant: { id: string; name: string | null; type: string } | null;
 };
+
+export type FeatureCode =
+  | "DASHBOARD"
+  | "BOOKINGS"
+  | "CALENDAR"
+  | "SPACES"
+  | "ENQUIRY"
+  | "COMMUNICATION"
+  | "VENUES"
+  | "SUBSCRIPTION"
+  | "PAYMENTS"
+  | "CUSTOMERS"
+  | "INVOICES"
+  | "VENDORS"
+  | "CONTRACTS"
+  | "CRM"
+  | "CHAT"
+  | "STAFF"
+  | "ROLES"
+  | "MARKETING"
+  | "ANALYTICS"
+  | "BOOKING_AUTOMATION"
+  | "SMART_CALENDAR"
+  | "OCCUPANCY";
+
+export type AccessLevel = "READ" | "WRITE";
+
+export type MyAccess = {
+  role: { id: string; name: string; isOwner: boolean } | null;
+  permissions: Partial<Record<FeatureCode, AccessLevel>>;
+};

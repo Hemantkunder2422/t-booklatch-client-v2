@@ -234,3 +234,15 @@
     @apply font-sans;
   }
 }
+
+/* Magic UI theme toggler: the JS clip-path animation replaces the default cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Native scrollbars, inputs and date pickers follow the theme */
+.dark {
+  color-scheme: dark;
+}
