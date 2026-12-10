@@ -9,8 +9,13 @@ export default async function proxy(req: NextRequest) {
   // but the user is still signed in while the refresh token lives (7 days)
 
   const signedIn = req.cookies.has("refreshToken");
+  const isPublic = [...AUTH_PAGES, ...PUBLIC_PAGES].some((p) =>
+    pathname.startsWith(p),
+  );
 
-  if (signedIn && !req.cookies.has("accessToken")) {
+  // Never refresh on public pages: a failed refresh redirects to /logout, and
+  // refreshing there too would loop forever without clearing the cookies.
+  if (signedIn && !isPublic && !req.cookies.has("accessToken")) {
     const refreshed = await fetch(
       `${process.env.API_URL}/api/v1/auth/refresh`,
       {
@@ -19,7 +24,7 @@ export default async function proxy(req: NextRequest) {
           cookie: `refreshToken=${req.cookies.get("refreshToken")!.value}`,
         },
       },
-    ).catch(() => {});
+    ).catch(() => null);
 
     if (!refreshed?.ok)
       return NextResponse.redirect(new URL("/logout", req.url));
@@ -49,9 +54,6 @@ export default async function proxy(req: NextRequest) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
-  const isPublic = [...AUTH_PAGES, ...PUBLIC_PAGES].some((p) =>
-    pathname.startsWith(p),
-  );
   if (!signedIn && !isPublic) {
     const login = new URL("/login", req.url);
     login.searchParams.set("next", pathname + search);

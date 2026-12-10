@@ -23,7 +23,7 @@ const PrivateLayout = ({ children }: LayoutProps<"/">) => {
 
 const AuthGate = async ({ children }: { children: React.ReactNode }) => {
     const user = await getCurrentUser();
-    if (!user || user.userType! === "Tenant") redirect("/logout")
+    if (!user || user.userType !== "TENANT") redirect("/logout")
     const access = await getMyAccess()
     const sidebarOpen = (await cookies()).get("sidebar_state")?.value !== "false"
     const queryClient = getQueryClient();
@@ -41,7 +41,6 @@ const AuthGate = async ({ children }: { children: React.ReactNode }) => {
                     <div className="flex-1 overflow-y-auto p-6"><FeatureGuard>{children}</FeatureGuard></div>
                 </SidebarInset>
             </SidebarProvider>
-            {children}
         </HydrationBoundary>
 
     )

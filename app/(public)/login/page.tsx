@@ -1,5 +1,6 @@
 import { ArrowRight, Mail, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { AuthCard } from "@/components/layout/auth-card";
 import { BrandMark } from "@/components/layout/brand-mark";
@@ -40,7 +41,10 @@ const LoginPage = () => {
         <GoogleIcon className="size-4" />
         Continue with Google
       </Button>
-      <LoginForm />
+      {/* LoginForm reads ?next= (useSearchParams), which needs a Suspense boundary with cacheComponents */}
+      <Suspense>
+        <LoginForm />
+      </Suspense>
       <section className="relative shrink-0 overflow-hidden rounded-2xl bg-foreground p-5 text-background short:p-4">
         <Dither
           pattern="horizon"
