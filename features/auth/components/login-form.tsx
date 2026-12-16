@@ -28,7 +28,6 @@ const LoginForm = () => {
             { email: String(form.get("email")), password: String(form.get("password")) },
             { onSuccess: () => router.replace(next?.startsWith("/") && !next.startsWith("//") ? next : "/") }
         )
-
     }
     return (
         <form method="post" className="flex flex-col gap-5 short:gap-4" onSubmit={handleLogin}>
